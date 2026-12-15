@@ -1,11 +1,12 @@
-import { useState, useRef } from 'react';
-import { blendPicks, shortIngredient, recommendBlends, recipe } from '../lib/blend';
-import { ingredients, plants } from '../lib/catalog';
+import { useEffect, useState, useRef } from 'react';
+import { blendPicks, shortIngredient, recipe } from '../lib/blend';
+import { plants } from '../lib/catalog';
+import { requestTeaAI } from '../lib/tea-ai-client';
 import { useShop } from './Shop';
 import Icon from './Icon';
 
 const defaults = { picks: blendPicks, message: '' };
-export default function BlendPicks({ onApply }) {
+export default function BlendPicks() {
   const { draft, setDraft } = useShop(),
     { ids, ratios } = draft;
   const [wish, edit] = useState(''),
@@ -13,12 +14,13 @@ export default function BlendPicks({ onApply }) {
     [result, display] = useState(defaults);
   const [page, setPage] = useState(0),
     [last, remember] = useState(null);
-  const token = useRef(0);
+  const inFlight = useRef(null);
+  useEffect(() => () => inFlight.current?.abort(), []);
   const { picks, message } = result,
     personal = result !== defaults;
   function update(text) {
     edit(text);
-    token.current++;
+    inFlight.current?.abort();
     pending(false);
     setPage(0);
     display(defaults);
@@ -29,17 +31,19 @@ export default function BlendPicks({ onApply }) {
   }
   async function request(text) {
     if (!text.trim()) return reset();
-    const key = ++token.current;
+    inFlight.current?.abort();
+    const request = new AbortController();
+    inFlight.current = request;
     edit(text);
     pending(true);
     setPage(0);
     try {
-      const response = await recommendBlends({
+      const response = await requestTeaAI({
+        action: 'recommend',
         text: text.trim(),
-        ingredients: ingredients.map(([name], id) => ({ id, name })),
-        currentBlend: ids.map((id) => ({ id, ratio: ratios[id] })),
-      });
-      if (key !== token.current) return;
+        parts: ids.map((id) => [id, ratios[id]]),
+      }, request.signal);
+      if (request.signal.aborted) return;
       display(response);
       if (response.picks.length) {
         document.getElementById('blend-wish')?.blur();
@@ -48,11 +52,11 @@ export default function BlendPicks({ onApply }) {
             document.getElementById('blend-request')?.scrollIntoView({ block: 'start' });
         });
       }
-    } catch {
-      if (key === token.current)
-        display({ picks: [], message: '추천을 불러오지 못했어요. 다시 시도해 주세요.' });
+    } catch (error) {
+      if (!request.signal.aborted)
+        display({ picks: [], message: error.message || '추천을 불러오지 못했어요. 다시 시도해 주세요.' });
     } finally {
-      if (key === token.current) pending(false);
+      if (inFlight.current === request && !request.signal.aborted) pending(false);
     }
   }
   const matched = (parts) => parts.length === ids.length && parts.every(([id, n]) => ratios[id] === n);
@@ -64,7 +68,6 @@ export default function BlendPicks({ onApply }) {
     );
     remember({ name, next, previous: ids.length ? draft : null });
     setDraft(next);
-    onApply();
     requestAnimationFrame(() =>
       document
         .querySelector('.blend-work')
@@ -83,7 +86,7 @@ export default function BlendPicks({ onApply }) {
           </svg>
           AI 추천 블렌드
         </h2>
-        <small>시연용 예시</small>
+        {!personal && <small>기본 블렌드</small>}
         <button
           data-act="nextPicks"
           hidden={picks.length <= 3}
@@ -131,12 +134,12 @@ export default function BlendPicks({ onApply }) {
               <use href="#x" />
             </svg>
           </button>
-          <button type="submit">추천받기</button>
+          <button type="submit" disabled={busy}>{busy ? '추천 중…' : '추천받기'}</button>
         </div>
 
         <div className="wish-examples" hidden={!!message && !!picks.length} aria-label="취향 예시">
           {['달지 않은 과일차', '구수하고 부드럽게', '배와 은은한 꽃향', '쑥 빼고 상큼하게'].map((text) => (
-            <button key={text} type="button" onClick={() => request(text)}>
+            <button key={text} type="button" disabled={busy} onClick={() => request(text)}>
               {text}
             </button>
           ))}

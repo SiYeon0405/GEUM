@@ -5485,6 +5485,49 @@ dialog.meeting-view {
   font-size: 0.84rem;
   color: #ede3bf;
 }
+.tasting-request {
+  margin-top: 0.85rem;
+}
+.note-body {
+  position: relative;
+}
+.note-content {
+  transition: opacity 0.2s;
+}
+[aria-busy='true'] .note-content {
+  opacity: 0.06;
+}
+.note-status:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 150px;
+  color: #ede3bf;
+  font-size: 0.91rem;
+  text-align: center;
+}
+.note-status:not(:empty):before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 2px solid #ede3bf40;
+  border-top-color: #ede3bf;
+  border-radius: 50%;
+  animation: note-turn 0.9s linear infinite;
+}
+.note-status:not(:empty, :last-child) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+@keyframes note-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 #note-caption {
   color: var(--note-ink);
   font-size: 0.76rem;

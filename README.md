@@ -13,6 +13,12 @@ npm run dev
 
 개발 서버에서 [메인](http://localhost:3000/)과 [Custom Tea](http://localhost:3000/custom/)를 열 수 있습니다.
 
+## 짓다 AI 연결
+
+루트의 `.env`에 `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`을 설정하세요. [설정 예시](.env.example)
+
+Custom Tea에서 취향을 입력하면 AI가 블렌드를 제안합니다. 재료를 고르거나 비율을 바꾸면 잠시 뒤 현재 배합의 테이스팅 노트가 자동으로 작성됩니다. 두 기능은 서버의 `POST /api/tea-ai/`를 통해 짓다 API를 호출합니다.
+
 ## 테스트 및 배포
 
 ```sh
@@ -21,12 +27,12 @@ npm run build
 npm start
 ```
 
-빌드하면 정적 배포 파일이 `out/`에 생성됩니다. `npm start`는 빌드된 사이트를 로컬에서 확인하는 명령입니다. 호스팅할 때는 `out/` 전체를 사이트 루트에 배치합니다. 각 디렉터리의 index.html을 제공하고 _next 및 하위 경로의 txt 파일도 함께 배포하세요.
+`npm run build`가 끝나면 `npm start`로 Next.js 서버를 실행합니다. 배포 환경에도 위 환경변수를 설정하고 Next.js 서버를 지원하는 호스팅을 사용하세요.
 
 ## 구성
 
 - `app/`에는 메인과 차, 다구, 커스텀 티, 다회 페이지가 있습니다. 상품 상세 주소는 `lib/catalog.js`의 데이터에서 생성합니다.
 - `components/Shop.jsx`는 공통 레이아웃에서 배합을 유지하고 이전 형식의 링크를 연결합니다. 기존 /#custom 주소는 /custom/으로 이동합니다.
-- `components/BlendPicks.jsx`에서 사용자의 문장과 현재 배합을 전달합니다. `lib/blend.js`의 recommendBlends와 previewNote가 시연용 추천과 예상 풍미를 계산합니다. 실제 AI를 연결할 때는 별도의 서버에서 키를 관리하고 호출 결과를 검증하세요. 현재 정적 빌드에는 서버 API가 포함되지 않습니다.
+- `components/BlendPicks.jsx`와 `components/CustomTea.jsx`에서 취향과 배합 정보를 전달합니다. `app/api/tea-ai/route.js`가 AI 응답을 검사한 뒤 추천 조합과 테이스팅 노트를 반환합니다. 프롬프트, 응답 형식과 검사 규칙은 `lib/tea-ai.js`에 있습니다.
 - `lib/shop.js`는 장바구니, 보관함, 다회 신청과 공통 대화상자를 관리합니다. 원래 사이트와 같은 도메인, 같은 브라우저에서 기존 저장 데이터를 읽습니다. 주문과 신청은 브라우저에만 저장하는 시연용이며 결제나 예약을 전송하지 않습니다.
 - `public/assets/`에는 이미지, 동영상과 서체가 있습니다. 이미지 출처는 PHOTO-CREDITS.txt와 사이트 푸터에서 확인할 수 있습니다.
