@@ -1,0 +1,21 @@
+{
+  "name": "geum-tea",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "type": "module"
+}

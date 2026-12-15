@@ -1,0 +1,65 @@
+GEUM   /   말린 찻잎과 꽃차 사진
+
+위키미디어 공용에서 제공한 촬영본을 발췌하고 정사각형으로 잘라 크기를 조정했습니다. 틴케이스를 열었을 때 보이는 찻잎은 이 촬영본을 사용해 3D로 표현했습니다. 각 leafN.webp 사진은 같은 번호의 openN.webp, liftN.webp, miniN.webp 파일과 미리보기 이미지에서 제품 안에 쓰였습니다. 상품 상세의 찻잎 예시에도 같은 사진을 사용했습니다. 개별 렌더링에는 해당 사진과 같은 라이선스를 적용합니다.
+아래 파일별 라이선스가 각 사진 및 그 편집본에 적용됩니다. 제품명은 웹사이트에서 표시되는 위치를 뜻합니다.
+금산 지역 GEUM 완제품의 실물 촬영본이 아니며 원료와 배합은 실제 기획안과 다를 수 있습니다.
+
+깻잎차 · assets/leaf0.webp   /   사진 속 소재는 반차
+Green tea Bancha.jpg   /   Lutz 008
+https://commons.wikimedia.org/wiki/File:Green_tea_Bancha.jpg
+CC SA 1.0   https://creativecommons.org/licenses/sa/1.0/
+
+두충잎차 · assets/leaf1.webp   /   사진 속 소재는 호지차
+Houjicha.jpg   /   FCartegnie
+https://commons.wikimedia.org/wiki/File:Houjicha.jpg
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+오가피잎차 · assets/leaf2.webp   /   사진 속 소재는 센차
+2018 Uji lightly steamed sencha.jpg   /   Difference engine
+https://commons.wikimedia.org/wiki/File:2018_Uji_lightly_steamed_sencha.jpg
+CC BY-SA 4.0   https://creativecommons.org/licenses/by-sa/4.0/
+
+당귀잎차 · assets/leaf3.webp   /   사진 속 소재는 용정차
+Longjing tea (dried).jpg   /   François Nguyen
+https://commons.wikimedia.org/wiki/File:Longjing_tea_(dried).jpg
+CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+
+뽕잎차 · assets/leaf4.webp   /   사진 속 소재는 말린 뽕잎
+Dried mulberry leaves.jpg   /   François Nguyen
+https://commons.wikimedia.org/wiki/File:Dried_mulberry_leaves.jpg
+CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+
+쑥차 · assets/leaf5.webp   /   사진 속 소재는 말린 향쑥
+Absinthii herba 169003.jpg   /   Rillke
+https://commons.wikimedia.org/wiki/File:Absinthii_herba_169003.jpg
+CC BY-SA 3.0   https://creativecommons.org/licenses/by-sa/3.0/
+
+차조기차 · assets/leaf6.webp   /   사진 속 소재는 말린 히비스커스
+Hibiscus sabdariffa dried.jpg   /   Popperipopp
+https://commons.wikimedia.org/wiki/File:Hibiscus_sabdariffa_dried.jpg
+CC BY 3.0   https://creativecommons.org/licenses/by/3.0/
+
+구절초차 · assets/leaf7.webp   /   사진 속 소재는 국화차
+Chrysanthemum tea (20240131).jpg   /   Fumikas Sagisavas
+https://commons.wikimedia.org/wiki/File:Chrysanthemum_tea_(20240131).jpg
+CC0   https://creativecommons.org/publicdomain/zero/1.0/
+
+첫봄 · assets/leaf16.webp   /   사진 속 소재는 꽃잎을 섞은 녹차
+Green tea with rose, jasmine, and sunflower blossoms.jpg   /   Selena N. B. H. from Fayetteville, USA
+https://commons.wikimedia.org/wiki/File:Green_tea_with_rose,_jasmine,_and_sunflower_blossoms.jpg
+CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+
+푸른날 · assets/leaf17.webp   /   사진 속 소재는 복숭아 우롱차
+Peach oolong tea.jpg   /   Fumikas Sagisavas
+https://commons.wikimedia.org/wiki/File:Peach_oolong_tea.jpg
+CC0   https://creativecommons.org/publicdomain/zero/1.0/
+
+깊은결 · assets/leaf18.webp   /   사진 속 소재는 자몽 블렌드
+Pink Grapefruit tea scooped.jpg   /   Selena N. B. H. from Fayetteville, USA
+https://commons.wikimedia.org/wiki/File:Pink_Grapefruit_tea_scooped.jpg
+CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
+
+온기 · assets/leaf19.webp   /   사진 속 소재는 파인애플 망고 홍차
+Pineapple Mango tea.jpg   /   Selena N. B. H. from Fayetteville, USA
+https://commons.wikimedia.org/wiki/File:Pineapple_Mango_tea.jpg
+CC BY 2.0   https://creativecommons.org/licenses/by/2.0/
