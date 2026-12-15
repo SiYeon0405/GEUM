@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f3eb" />
+    <meta
+      name="description"
+      content="금산의 계절을 오늘의 취향으로 만나는 tea! — 잎차, 원료 이야기, 다도회와 TEA LAB"
+    />
+    <title>tea! — 금산의 계절을, 오늘의 취향으로</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+        <path d="m16 16 4.5 4.5"></path>
+      </symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24">
+        <path d="M5 8h14l1 12H4L5 8Z"></path>
+        <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 5l7 7-7 7"></path>
+      </symbol>
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10"></path>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path d="M20.5 3.5C10 3 4 6.5 4 13c0 4 3 6 6 6 6.5 0 10-6 10.5-15.5Z"></path>
+        <path d="M3.5 21c3.5-5 7.2-8.2 12-11"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4.5 4.5L19 7"></path>
+      </symbol>
+    </svg>
+
+    <div class="announcement" id="announcement">
+      <span>금산의 계절을 한 잔에, tea!의 첫 티 테이블을 만나보세요</span>
+      <a href="#tea-club">모임 둘러보기 <span aria-hidden="true">↗</span></a>
+      <button class="announcement-close" id="announcementClose" aria-label="알림 닫기">
+        <svg><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#home" aria-label="tea! 홈으로">
+        <span class="brand-word">tea<span>!</span></span>
+        <span class="brand-caption">A TASTE OF GEUMSAN</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="#shop">SHOP</a>
+        <a href="#ingredients">INGREDIENTS</a>
+        <a href="#tea-club">TEA CLUB</a>
+        <a href="#our-story">OUR STORY</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="searchOpen" aria-label="상품 검색">
+          <svg><use href="#icon-search"></use></svg>
+        </button>
+        <button class="text-button mypage-button" id="mypageOpen">MY PAGE</button>
+        <button class="bag-button" id="cartOpen" aria-label="장바구니 열기">
+          <svg><use href="#icon-bag"></use></svg>
+          <span class="bag-label">BAG</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="icon-button mobile-menu-toggle" id="mobileMenuToggle" aria-label="메뉴 열기" aria-expanded="false">
+          <svg><use href="#icon-menu"></use></svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴" hidden>
+        <a href="#shop">SHOP <span>차를 고르는 시간</span></a>
+        <a href="#ingredients">INGREDIENTS <span>원료의 시작</span></a>
+        <a href="#tea-club">TEA CLUB <span>함께 마시는 자리</span></a>
+        <a href="#our-story">OUR STORY <span>tea!의 이야기</span></a>
+        <button id="mobileMypageOpen">MY PAGE <span>주문과 예약 기록</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> TEA, MADE OF GEUMSAN</p>
+          <h1>오늘의 차에,<br /><em>금산의 계절을.</em></h1>
+          <p class="hero-description">
+            낯설었던 약초의 향이 나의 취향이 되는 순간.<br class="desktop-only" />
+            금산의 잎과 열매를 가볍고 새로운 차 문화로 전합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#shop">나에게 맞는 차 찾기 <svg><use href="#icon-arrow"></use></svg></a>
+            <a class="underlined-link" href="#our-story">tea! 이야기 <svg><use href="#icon-arrow-up-right"></use></svg></a>
+          </div>
+          <div class="hero-meta">
+            <span>01 / 03</span>
+            <span class="hero-meta-line"></span>
+            <span>ROOTED IN GEUMSAN</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="따뜻한 차 한 잔과 찻잎">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1600&q=88"
+            alt="맑은 호박빛 차가 담긴 유리잔"
+          />
+          <div class="hero-image-wash"></div>
+          <div class="hero-stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="stamp-text">
+              <defs><path id="stampCircle" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"></path></defs>
+              <text><textPath href="#stampCircle">SMALL BATCH · SLOW MOMENT · </textPath></text>
+            </svg>
+            <svg class="stamp-leaf"><use href="#icon-leaf"></use></svg>
+          </div>
+          <div class="hero-caption"><span>FIELD NOTES NO.01</span><span>GEUMSAN, KOREA</span></div>
+          <div class="hero-side-note">A NEW WAY TO MEET HERBS</div>
+        </div>
+      </section>
+
+      <section class="intro-strip" aria-label="tea! 소개">
+        <div class="intro-mark"><svg><use href="#icon-leaf"></use></svg></div>
+        <p>약초를 더 가깝게, 차를 더 나답게</p>
+        <span class="intro-divider"></span>
+        <p class="intro-english">A LITTLE HERB, A LOT OF YOU.</p>
+        <span class="intro-coordinate">36°06' N · 127°29' E</span>
+      </section>
+
+      <section class="section shop-section" id="shop">
+        <div class="section-heading shop-heading">
+          <div>
+            <p class="eyebrow">THE TEA EDIT · 2026</p>
+            <h2>오늘은 어떤 <em>잎</em>이 좋으세요?</h2>
+            <p class="section-intro">한 잔씩 알아가는 금산의 새로운 풍미.</p>
+          </div>
+          <a class="text-arrow" href="#ingredients">원료 이야기 보기 <svg><use href="#icon-arrow"></use></svg></a>
+        </div>
+
+        <div class="shop-toolbar">
+          <div class="filter-list" role="group" aria-label="상품 유형 필터">
+            <button class="filter-chip is-active" data-filter="all" aria-pressed="true">ALL <span>04</span></button>
+            <button class="filter-chip" data-filter="single" aria-pressed="false">SINGLE ORIGIN</button>
+            <button class="filter-chip" data-filter="blend" aria-pressed="false">BLEND</button>
+            <button class="filter-chip" data-filter="seasonal" aria-pressed="false">SEASONAL</button>
+            <button class="filter-chip" data-filter="set" aria-pressed="false">TASTING SET</button>
+          </div>
+          <span class="sort-note">시즌 셀렉션 <span aria-hidden="true">⌄</span></span>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <div class="shop-bottom-note">
+          <span class="small-dot"></span>
+          <p>원료와 생산자 정보는 확인된 내용만 공개합니다.</p>
+          <a href="#ingredients">원료 기준 보기 <svg><use href="#icon-arrow-up-right"></use></svg></a>
+        </div>
+      </section>
+
+      <section class="blend-section" id="blend">
+        <div class="blend-inner">
+          <div class="blend-copy">
+            <p class="eyebrow eyebrow-light">YOUR TASTE, YOUR TEA</p>
+            <h2>취향을 고르면,<br /><em>차가 가까워져요.</em></h2>
+            <p>오늘 끌리는 분위기를 골라보세요.<br />첫 잔을 위한 블렌딩 아이디어를 제안해 드릴게요.</p>
+            <div class="blend-note"><span class="blend-note-number">01</span><span>취향 기반 추천 · 시연용 프로토타입</span></div>
+          </div>
+
+          <div class="blend-tool" id="blendTool">
+            <div class="blend-tool-top">
+              <span>FIND YOUR BLEND</span>
+              <span class="step-indicator">01 <i></i> 02</span>
+            </div>
+            <div class="blend-question" id="blendQuestion">
+              <p class="blend-question-label">01 — 지금 원하는 기분은?</p>
+              <div class="mood-options" role="group" aria-label="원하는 차의 분위기">
+                <button class="mood-option is-selected" data-mood="soft" aria-pressed="true"><span class="mood-swatch swatch-soft"></span><span>부드럽고 포근하게</span><svg><use href="#icon-check"></use></svg></button>
+                <button class="mood-option" data-mood="bright" aria-pressed="false"><span class="mood-swatch swatch-bright"></span><span>산뜻하고 경쾌하게</span><svg><use href="#icon-check"></use></svg></button>
+                <button class="mood-option" data-mood="green" aria-pressed="false"><span class="mood-swatch swatch-green"></span><span>싱그러운 풀 내음</span><svg><use href="#icon-check"></use></svg></button>
+                <button class="mood-option" data-mood="curious" aria-pressed="false"><span class="mood-swatch swatch-curious"></span><span>아직 잘 모르겠어요</span><svg><use href="#icon-check"></use></svg></button>
+              </div>
+              <button class="button button-dark blend-submit" id="blendSubmit">내 취향 차 보기 <svg><use href="#icon-arrow"></use></svg></button>
+            </div>
+            <div class="blend-result" id="blendResult" hidden></div>
+          </div>
+        </div>
+        <div class="blend-decoration" aria-hidden="true">BLEND · SIP · REPEAT</div>
+      </section>
+
+      <section class="section ingredient-section" id="ingredients">
+        <div class="section-heading ingredient-heading">
+          <div>
+            <p class="eyebrow">FROM THE LAND</p>
+            <h2>한 잎의 시작을<br class="mobile-only" /> <em>천천히 들여다봅니다.</em></h2>
+          </div>
+          <div class="ingredient-heading-copy">
+            <p>금산의 원료가 차 한 잔이 되기까지.<br />산지와 수확, 사람의 이야기를 투명하게 전할게요.</p>
+            <span>원료·생산자 정보 확인 후 순차적으로 공개합니다.</span>
+          </div>
+        </div>
+
+        <div class="ingredient-grid">
+          <article class="ingredient-card ingredient-card-large">
+            <a href="#shop" class="ingredient-image ingredient-image-berry" data-ingredient-filter="seasonal" aria-label="오미자 원료 차 보기">
+              <img src="https://images.unsplash.com/photo-1596591606975-97ee5cef3a1e?auto=format&fit=crop&w=1100&q=84" alt="붉은 열매와 잎의 클로즈업" loading="lazy" />
+              <span class="image-index">01 / BERRY</span>
+              <span class="ingredient-image-arrow"><svg><use href="#icon-arrow-up-right"></use></svg></span>
+            </a>
+            <div class="ingredient-card-copy">
+              <div><h3>오미자</h3><p>새콤한 첫 향, 맑게 이어지는 여운</p></div>
+              <span class="origin-pending">산지 확인 중</span>
+            </div>
+          </article>
+          <article class="ingredient-card ingredient-card-offset">
+            <a href="#shop" class="ingredient-image ingredient-image-jujube" data-ingredient-filter="blend" aria-label="블렌딩 차 보기">
+              <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=84" alt="티백에서 차가 우러나는 순간" loading="lazy" />
+              <span class="image-index">02 / BLENDING</span>
+              <span class="ingredient-image-arrow"><svg><use href="#icon-arrow-up-right"></use></svg></span>
+            </a>
+            <div class="ingredient-card-copy">
+              <div><h3>블렌딩</h3><p>여러 원료의 향이 만나는 차 한 잔</p></div>
+              <span class="origin-pending">배합 검토 중</span>
+            </div>
+          </article>
+          <article class="ingredient-card ingredient-card-third">
+            <a href="#shop" class="ingredient-image ingredient-image-leaf" data-ingredient-filter="single" aria-label="감잎 원료 차 보기">
+              <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=84" alt="초록 잎사귀에 비친 부드러운 빛" loading="lazy" />
+              <span class="image-index">03 / LEAF</span>
+              <span class="ingredient-image-arrow"><svg><use href="#icon-arrow-up-right"></use></svg></span>
+            </a>
+            <div class="ingredient-card-copy">
+              <div><h3>감잎</h3><p>담백한 풀 향을 떠올리는 잎차</p></div>
+              <span class="origin-pending">산지 확인 중</span>
+            </div>
+          </article>
+        </div>
+        <p class="ingredient-footnote">* 원료명과 풍미 문구는 기획 시안입니다. 실제 산지·생산자·수확 시기는 검증 후 등록합니다.</p>
+      </section>
+
+      <section class="club-section" id="tea-club">
+        <div class="club-image-wrap">
+          <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1500&q=88" alt="차를 사이에 두고 마주 앉은 테이블" loading="lazy" />
+          <div class="club-image-label"><span>GATHER</span><span>OVER TEA</span></div>
+        </div>
+        <div class="club-copy">
+          <p class="eyebrow">TEA CLUB · A TABLE TOGETHER</p>
+          <h2>차 한 잔을 핑계로<br /><em>우리, 만나요.</em></h2>
+          <p class="club-description">혼자서는 몰랐던 향을 함께 발견하는 시간.<br />작은 다도회에서 금산의 차를 맛보고 취향을 나눠요.</p>
+          <div class="club-event-card">
+            <div class="event-date"><span>JAN</span><strong>16</strong><span>SAT · 14:00</span></div>
+            <div class="event-info">
+              <span class="event-tag">TEA TABLE · 시연 일정</span>
+              <h3>금산, 한 잔의 첫인상</h3>
+              <p>금산 · 장소 안내 예정 <i></i> 90분 <i></i> 15,000원(시연용)</p>
+              <span class="event-capacity" id="eventCapacity">예약 가능 · 8석</span>
+            </div>
+            <button class="event-book-button" id="eventBookOpen" aria-label="다도회 예약하기"><svg><use href="#icon-arrow"></use></svg></button>
+          </div>
+          <div class="club-lab-link"><span class="lab-mark">LAB</span><p>함께 마시고, 함께 만드는 <strong>TEA LAB</strong></p><a href="#tea-lab" aria-label="TEA LAB 자세히 보기"><svg><use href="#icon-arrow-up-right"></use></svg></a></div>
+          <p class="event-demo-note">※ 일정·장소·참가비·정원은 예약 흐름 확인을 위한 시연용 예시입니다.</p>
+        </div>
+      </section>
+
+      <section class="lab-section" id="tea-lab">
+        <div class="lab-index">02 <span>/</span> PARTICIPATE</div>
+        <div class="lab-content">
+          <p class="eyebrow">TASTE IT BEFORE IT HAS A NAME</p>
+          <h2>다음 계절의 차를<br /><em>함께 만들어주세요.</em></h2>
+          <p>TEA LAB은 시제품을 먼저 맛보고 향과 취향을 기록하는 자리예요.<br />여러분의 한 줄이 tea!의 다음 블렌딩에 닿습니다.</p>
+          <a class="button button-outline" href="#tea-club">모임 예약하고 참여하기 <svg><use href="#icon-arrow"></use></svg></a>
+        </div>
+        <div class="lab-preview-card">
+          <div class="lab-preview-top"><span>TEA LAB / PROTOTYPE 02</span><span>IN DEVELOPMENT</span></div>
+          <div class="lab-sample-art" aria-hidden="true">
+            <div class="sample-orb sample-orb-one"></div>
+            <div class="sample-orb sample-orb-two"></div>
+            <div class="sample-glass"><span></span></div>
+            <span class="sample-leaf sample-leaf-one"></span>
+            <span class="sample-leaf sample-leaf-two"></span>
+          </div>
+          <div class="lab-preview-bottom"><span>시제품 02 · 이름 미정</span><span>YOUR NOTES MATTER</span></div>
+        </div>
+      </section>
+
+      <section class="story-section" id="our-story">
+        <div class="story-topline"><span>OUR POINT OF VIEW</span><span>GEUMSAN, KOREA · 2026</span></div>
+        <div class="story-layout">
+          <div class="story-title-wrap"><p class="eyebrow">WHY tea!</p><h2>약초의 낯섦을<br /><em>취향의 새로움으로.</em></h2></div>
+          <div class="story-body"><p>우리는 금산의 원료를 어렵고 특별한 날에만 마시는 것으로 남겨두고 싶지 않았어요. 오늘의 기분에 맞춰 고르고, 친구와 나누고, 마음에 들면 다시 찾는 차. tea!는 원료의 이야기를 바탕으로 새로운 일상의 차 문화를 만들어갑니다.</p><a class="underlined-link" href="#ingredients">우리의 기준 읽기 <svg><use href="#icon-arrow-up-right"></use></svg></a></div>
+        </div>
+        <div class="story-values"><div><span>01</span><p>원료를 확인하고</p></div><div><span>02</span><p>취향을 발견하고</p></div><div><span>03</span><p>함께 더해갑니다</p></div><div class="story-wordmark">tea<span>!</span></div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand-block"><a class="brand footer-brand" href="#home"><span class="brand-word">tea<span>!</span></span><span class="brand-caption">A TASTE OF GEUMSAN</span></a><p>약초를 더 가깝게,<br />차를 더 나답게.</p></div>
+        <div class="footer-links"><div><span>EXPLORE</span><a href="#shop">Shop tea</a><a href="#ingredients">Ingredients</a><a href="#tea-club">Tea club</a></div><div><span>CONTACT</span><a href="mailto:hello@tea.example">hello@tea.example</a><a href="#our-story">Instagram ↗</a><a href="#our-story">FAQ</a></div><div><span>KEEP IN TOUCH</span><p>금산의 새로운 차 소식을<br />가장 먼저 받아보세요.</p><form class="newsletter-form" id="newsletterForm"><label class="visually-hidden" for="newsletterEmail">이메일 주소</label><input id="newsletterEmail" type="email" placeholder="이메일 주소" required /><button aria-label="뉴스레터 구독"><svg><use href="#icon-arrow"></use></svg></button></form><span class="newsletter-message" id="newsletterMessage" aria-live="polite"></span></div></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 tea! · BRAND CONCEPT</span><span>상품·원료·행사 정보는 시연용 예시입니다.</span><a href="#home">BACK TO TOP ↑</a></div>
+    </footer>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <section class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+        <button class="modal-close" id="modalClose" aria-label="창 닫기"><svg><use href="#icon-close"></use></svg></button>
+        <div class="modal-content" id="modalContent"></div>
+      </section>
+    </div>
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
