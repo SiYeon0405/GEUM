@@ -1916,10 +1916,9 @@ dialog.landscape-view {
 :is(.tea-item, [data-act='teaInfo']):focus-visible .pack {
   --reveal: 1;
 }
-@media (hover: hover) and (pointer: fine) {
-  :is(.tea-item, [data-act='teaInfo']):hover .pack {
-    --reveal: 1;
-  }
+:is(.tea-item, [data-act='teaInfo']):hover .pack,
+:is(.tea-item, [data-act='teaInfo']):active .pack {
+  --reveal: 1;
 }
 .pack > .product-photo {
   opacity: calc(1 - var(--reveal, 0));
@@ -2137,10 +2136,9 @@ dialog.landscape-view {
 .ingredient-view .synced .related-item:focus-visible .mini-pack {
   --geum-progress: 1;
 }
-@media (hover: hover) and (pointer: fine) {
-  .ingredient-view .synced .related-item:hover .mini-pack {
-    --geum-progress: 1;
-  }
+.ingredient-view .synced .related-item:hover .mini-pack,
+.ingredient-view .synced .related-item:active .mini-pack {
+  --geum-progress: 1;
 }
 .ingredient-view .synced .mini-pack > :is(img, .pouch) {
   transition: none;
@@ -2486,11 +2484,11 @@ dialog.landscape-view {
   width: 63%;
   height: 72%;
 }
-@media (hover: hover) {
-  .ware-card:hover img,
-  .starter .photo:hover img {
-    transform: scale(1.045);
-  }
+.ware-card:hover img,
+.ware-card:active img,
+.starter .photo:hover img,
+.starter .photo:active img {
+  transform: scale(1.045);
 }
 .ware-card .tea-name {
   margin-top: clamp(21px, 2.5vw, 45px);

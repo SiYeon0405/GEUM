@@ -1,4 +1,5 @@
 import './globals.css';
+import Script from 'next/script';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import Symbols from '../components/Symbols';
@@ -13,6 +14,7 @@ export default function Layout({ children }) {
   return (
     <html lang="ko">
       <body>
+        <Script src="/__preview-bridge.js" strategy="beforeInteractive" data-preview-bridge />
         <Symbols />
         <Shop>
           <Header />
